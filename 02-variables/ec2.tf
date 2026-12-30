@@ -1,34 +1,32 @@
-resource "aws_instance" "web" {
-  ami           = "ami-0055977a6e828a4f4"
-  instance_type = "t2.micro"
-  vpc_security_group_ids = [aws_security_group.web.id]
+resource "aws_instance" "mongodb" {
+  ami           = var.ami-id
+  instance_type = var.instance-type
+  vpc_security_group_ids = [aws_security_group.mongodb.id]
 
-    tags = {
-        Name = "medplus-web"
-    }
+  tags = var.ec2_tags
 }
 
-resource "aws_security_group" "web" {
-  name        = "medplus-web"
+resource "aws_security_group" "mongodb" {
+  name        = "mongodb"
   description = "Allow HTTP and SSH traffic"
 
 
   ingress {
-    from_port   = 0
-    to_port     = 0
+    from_port   = var.from_port
+    to_port     = var.to_port
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.cidr-blocks
   }
 
   egress {
-    from_port        = 0
-    to_port          = 0
+    from_port        = var.from_port
+    to_port          = var.to_port
     protocol         = "-1"
-    cidr_blocks      = ["0.0.0.0/0"]
+    cidr_blocks      = var.cidr-blocks
     ipv6_cidr_blocks = ["::/0"]
   }
 
   tags = {
-    Name = "medplus-web"
+    Name = "medplus-mongodb"
   }
 }
