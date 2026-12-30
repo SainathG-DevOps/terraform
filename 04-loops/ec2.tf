@@ -1,5 +1,5 @@
 resource "aws_instance" "medplus" {
-  count = 2
+  count = 10
   ami           = var.ami_id
   instance_type = var.instance_type
   vpc_security_group_ids = [

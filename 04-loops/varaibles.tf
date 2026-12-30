@@ -26,14 +26,13 @@ variable  "instance_type" {
 
 variable "instances" {
     type = list
-    default = ["mongodb", "redis"]
-    #, "mysql", "rabbitmq", "catalogue", "user", "cart", "shipping", "payment", "frontend"]
+    default = ["mongodb", "redis", "mysql", "rabbitmq", "catalogue", "user", "cart", "shipping", "payment", "frontend"]
 }
 
-# variable "zone_id" {
-#     default = "Z01595761DU8O4AX48D6A"
-# }
+variable "zone_id" {
+    default = "Z10143643UPZTMB3DUILQ"
+}
 
-# variable "domain_name" {
-#     default = "daws92s.store"
-# }
+variable "domain_name" {
+    default = "gdops92.shop"
+}
